@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>HorangHill Shirt/Pants Creator</title>
+
+    <script src="lib/react.js"></script>
+    <script src="lib/literallycanvas.js"></script>
+    <script src="lib/playerModel.js"></script>
+
+    <script src="https://horangstudios.github.io/LigmaForge/js/three/three.min.js"></script>
+    <script src="https://horangstudios.github.io/LigmaForge/js/three/OrbitControls.js"></script>
+    <script src="https://horangstudios.github.io/LigmaForge/js/three/sky.js"></script>
+    <script src="https://horangstudios.github.io/LigmaForge/js/three/gltfLoader.js"></script>
+    <script src="https://horangstudios.github.io/LigmaForge/player/js/playerModel.js"></script>
+
+    <script src="index.js" defer></script>
+
+    <link href="lib/literallycanvas.css" rel="stylesheet">
+    <link href="index.css" rel="stylesheet">
+</head>
+
+<body>
+    <div id="tarball"></div>
+    <div id="canvascontainer">
+        <div id="tabbuttons">
+            <button class="tabbutton edit selected" onclick="tab('edit')">Edit</button>
+            <button class="tabbutton preview" onclick="tab('preview')">Preview</button>
+        </div>
+        <div id="tabs">
+            <div class="tabcontent edit" id="edit">
+                <select id="shirtorpants" onchange="dopreview()">
+                    <option value="shirt">Shirt Mode</option>
+                    <option value="pants">Pants Mode</option>
+                </select>
+                <!-- <button>Upload & Replace Selection</button>
+                <button>Upload Project</button> -->
+                <a id="exselect" download><button>Export Selection</button></a>
+                <a id="exproject" download><button>Export Project</button></a>
+            </div>
+            <div class="tabcontent preview" id="preview" style="display: none;">
+                <!-- <select id="shirtorpants">
+                    <option value="idle">Idle</option>
+                    <option value="walking">Walking</option>
+                    <option value="jumping">Jumping/Falling</option>
+                </select>
+                <button>Download Screenshot</button> -->
+                <canvas id="shirtPreview"></canvas>
+            </div>
+        </div>
+    </div>
+</body>
+
+</html>
